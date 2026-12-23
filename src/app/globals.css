@@ -1,0 +1,362 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #F3F6FC;
+  --fg: #050B1A;
+  --muted: #3E4C63;
+  --surface: #E6ECF7;
+  --surface-blue: #DFEAFE;
+  --surface-gold: #FEF3C7;
+  --gold-ink: #784900;
+  --cobalt-ink: #1D4ED8;
+  --borderc: rgba(5, 11, 26, 0.12);
+  --grid-dot: rgba(29, 78, 216, 0.14);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.dark {
+  --bg: #050B1A;
+  --fg: #F8FAFF;
+  --muted: #A5B8D9;
+  --surface: #0A152E;
+  --surface-blue: #0D1E42;
+  --surface-gold: #1C180C;
+  --gold-ink: #FBBF24;
+  --cobalt-ink: #93C5FD;
+  --borderc: rgba(147, 197, 253, 0.18);
+  --grid-dot: rgba(251, 191, 36, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  background-color: var(--bg);
+  color: var(--fg);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  transition: background-color 0.35s var(--ease-editorial), color 0.35s var(--ease-editorial);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.blueprint-grid {
+  background-image: radial-gradient(var(--grid-dot) 1.25px, transparent 1.25px);
+  background-size: 20px 20px;
+}
+
+/* Progressive-enhancement reveal: visible by default, never stuck hidden */
+.pe-reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pe-reveal.pe-enter {
+    animation: nsafRise 0.65s var(--ease-editorial) both;
+  }
+}
+
+@keyframes nsafRise {
+  from {
+    opacity: 0.88;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Golden Telemetry Radar Sweep & Pulse Rings */
+@keyframes radarSweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.anim-radar-sweep {
+  transform-origin: center;
+  animation: radarSweep 7.5s linear infinite;
+}
+
+@keyframes radarRing {
+  0% {
+    transform: scale(0.65);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.anim-radar-ring {
+  animation: radarRing 2.8s var(--ease-editorial) infinite;
+}
+
+@keyframes auraDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-20px, 14px, 0) scale(1.06);
+  }
+}
+
+.anim-aura {
+  animation: auraDrift 10s ease-in-out infinite;
+}
+
+/* Minimal hero: staged word reveal (CSS-only, content visible if motion is reduced) */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in {
+    animation: heroIn 0.9s var(--ease-editorial) both;
+  }
+}
+
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Rotating gold word: all words share one grid cell, so width never jumps */
+.rotator {
+  display: inline-grid;
+  vertical-align: bottom;
+}
+
+.rotator > span {
+  grid-area: 1 / 1;
+  transition: opacity 0.6s var(--ease-editorial), transform 0.6s var(--ease-editorial),
+    filter 0.6s var(--ease-editorial);
+}
+
+.rotator > span[data-active='false'] {
+  opacity: 0;
+  transform: translateY(0.35em);
+  filter: blur(6px);
+}
+
+.rotator > span[data-active='true'] {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* Gold underline that draws in under the rotating word */
+@media (prefers-reduced-motion: no-preference) {
+  .gold-underline {
+    transform-origin: left center;
+    animation: underlineDraw 0.9s 0.6s var(--ease-editorial) both;
+  }
+}
+
+@keyframes underlineDraw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Slow orbit for the horizon satellite */
+@keyframes horizonOrbit {
+  0%, 100% {
+    transform: translateX(-38vw);
+  }
+  50% {
+    transform: translateX(38vw);
+  }
+}
+
+.horizon-dot {
+  animation: horizonOrbit 18s ease-in-out infinite;
+}
+
+/* Infinite Multi-Industry Marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Animated Bento UI Micro-Graphics */
+@keyframes cursorGlide {
+  0%, 100% {
+    transform: translate(0px, 0px);
+  }
+  35% {
+    transform: translate(58px, -18px);
+  }
+  45% {
+    transform: translate(58px, -18px) scale(0.88);
+  }
+  75% {
+    transform: translate(18px, 22px);
+  }
+}
+
+.anim-cursor {
+  animation: cursorGlide 5.2s var(--ease-editorial) infinite;
+}
+
+@keyframes packetFlow {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(132px);
+    opacity: 0;
+  }
+}
+
+.anim-packet {
+  animation: packetFlow 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes barGrow {
+  0%, 100% {
+    transform: scaleY(0.66);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.anim-bar {
+  transform-origin: bottom center;
+  animation: barGrow 3s ease-in-out infinite;
+}
+
+@keyframes kanbanSlide {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  45%, 60% {
+    transform: translateX(58px);
+  }
+}
+
+.anim-kanban {
+  animation: kanbanSlide 4.4s var(--ease-editorial) infinite;
+}
+
+/* Smooth Chat & Workflow Message Entrance */
+@keyframes chatMsgIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.chat-msg-in {
+  animation: chatMsgIn 0.42s var(--ease-editorial) both;
+}
+
+@keyframes typingBounce {
+  0%, 60%, 100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+.typing-dot {
+  animation: typingBounce 1.1s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.anim-float {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(29, 78, 216, 0.38);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(251, 191, 36, 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

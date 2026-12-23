@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 72" width="330" height="72" role="img" aria-label="NSAF Solutions logo">
+  <rect width="330" height="72" rx="14" fill="#F3F6FC"/>
+  <rect x="14" y="18" width="36" height="36" rx="8" fill="#1D4ED8" stroke="#FBBF24" stroke-width="1.5"/>
+  <circle cx="44" cy="24" r="2.5" fill="#FBBF24"/>
+  <text x="31" y="41" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="1" fill="#FFFFFF">NS</text>
+
+  <text x="113" y="24" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#1D4ED8">2</text>
+  <text x="137" y="24" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#1D4ED8">2</text>
+  <text x="64" y="47" font-family="Arial, sans-serif" font-size="27" font-weight="800" letter-spacing="2.5" fill="#050B1A">NSAF</text>
+
+  <text x="164" y="45" font-family="Consolas, monospace" font-size="13" font-weight="600" letter-spacing="2.5" fill="#3E4C63">SOLUTIONS</text>
+</svg>
